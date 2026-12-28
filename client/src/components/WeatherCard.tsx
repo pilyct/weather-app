@@ -37,7 +37,12 @@ const WeatherCard: React.FC<WeatherProps> = ({
 
       <div className="space-y-4">
         <TopButtons setCity={setCity} />
-        <Inputs setCity={setCity} setCoords={setCoords} setUnits={setUnits} />
+        <Inputs
+          setCity={setCity}
+          setCoords={setCoords}
+          units={units}
+          setUnits={setUnits}
+        />
 
         {error && (
           <p className="mx-5 rounded-lg bg-red-500/20 px-3 py-2 text-sm text-red-100">
