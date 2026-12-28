@@ -220,23 +220,25 @@ export default function Inputs({
             className="absolute z-10 mt-1 w-full rounded-xl border border-white/10 bg-gray-800/95 backdrop-blur-sm shadow-lg max-h-60 overflow-y-auto"
           >
             {suggestions.map((suggestion, index) => (
-              <div
+              <button
+                type="button"
+                tabIndex={-1}
                 role="option"
                 id={`${listId}-${index}`}
                 aria-selected={index === selectedIndex}
                 onMouseDown={(event) => event.preventDefault()}
                 key={`${suggestion.lat}-${suggestion.lon}`}
                 onClick={() => handleSelectSuggestion(suggestion)}
-                className={`w-full cursor-pointer text-left px-4 py-2.5 text-sm text-white hover:bg-white/10 transition-colors border-b border-white/5 last:border-b-0 ${
+                className={`block w-full cursor-pointer text-left px-4 py-2.5 text-sm text-white hover:bg-white/10 transition-colors border-b border-white/5 last:border-b-0 ${
                   index === selectedIndex ? "bg-white/20 outline-2 -outline-offset-2 outline-white" : ""
                 }`}
               >
-                <div className="font-medium">{suggestion.name}</div>
-                <div className="text-xs text-white/60">
+                <span className="block font-medium">{suggestion.name}</span>
+                <span className="block text-xs text-white/60">
                   {suggestion.state && `${suggestion.state}, `}
                   {suggestion.country}
-                </div>
-              </div>
+                </span>
+              </button>
             ))}
           </div>
         )}
